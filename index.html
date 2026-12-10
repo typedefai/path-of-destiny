@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#e8dfcc" />
+    <meta
+      name="description"
+      content="八字仙途 · 七子十三生 · 玄门推演 — 视效演示"
+    />
+    <title>八字仙途 · 视效演示</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game" aria-hidden="true"></div>
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <div id="ui" class="ui">
+        <header class="topbar">
+          <div class="brand">
+            <div class="seal" aria-hidden="true">仙</div>
+            <div class="brand-text">
+              <h1>八字仙途</h1>
+              <p>七子十三生 · 玄门推演</p>
+            </div>
+          </div>
+
+          <div class="top-right">
+            <div class="chips" aria-label="场景状态">
+              <span class="chip"><i class="dot" aria-hidden="true"></i>青溪村</span>
+              <span class="chip">生气<span class="chip-detail"> · 东南</span></span>
+              <span class="chip time">子时 · 微雨</span>
+            </div>
+            <div class="zoom" aria-label="视角缩放">
+              <button id="btn-zoom-out" type="button" aria-label="缩小视角">−</button>
+              <button id="btn-zoom-in" type="button" aria-label="放大视角">＋</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="demo-note">视效演示 · 非正式玩法</div>
+
+        <aside id="compass-panel" class="compass-panel" aria-hidden="true">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">堪舆</p>
+              <h2>二十四山</h2>
+            </div>
+            <button id="compass-close" class="icon-btn" type="button" aria-label="关闭罗盘">
+              ×
+            </button>
+          </div>
+
+          <div id="compass" class="compass"></div>
+
+          <div class="panel-foot">
+            <span id="compass-reading">指针 · 子位 · 平稳</span>
+            <button id="compass-spin" class="text-btn" type="button">转盘</button>
+          </div>
+        </aside>
+
+        <div id="role-scrim" class="scrim" hidden></div>
+
+        <aside id="role-panel" class="role-panel" aria-hidden="true">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">立命</p>
+              <h2>推演命盘</h2>
+            </div>
+            <button id="role-close" class="icon-btn" type="button" aria-label="关闭命盘">
+              ×
+            </button>
+          </div>
+
+          <form id="role-form" class="role-form" novalidate>
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">公历生日</span>
+                <input
+                  id="role-date"
+                  type="date"
+                  value="2024-02-10"
+                  min="1900-01-01"
+                  max="2100-12-31"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span class="field-label">出生时刻</span>
+                <input id="role-time" type="time" value="12:00" required />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">出生地经度</span>
+                <input
+                  id="role-longitude"
+                  type="number"
+                  value="120"
+                  step="0.1"
+                  min="-180"
+                  max="180"
+                />
+              </label>
+              <span class="field-hint">东经为正 · 默认 120°（北京经线）</span>
+            </div>
+            <p id="role-error" class="role-error" role="alert" hidden></p>
+            <div class="role-actions">
+              <button type="button" id="role-sample" class="text-btn">示例</button>
+              <button type="submit" class="text-btn primary">推演命盘</button>
+            </div>
+          </form>
+
+          <div id="role-result" class="role-result" hidden></div>
+
+          <p class="role-note">真太阳时排盘 · 晚子时换日 · 节气定月 · 1900-2100</p>
+        </aside>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <footer class="bottombar">
+          <section id="dialogue" class="dialogue" aria-live="polite">
+            <div class="speaker">一尘子</div>
+            <p id="dialogue-text"></p>
+            <span class="continue">轻触继续</span>
+          </section>
+
+          <nav class="actions" aria-label="演示指令">
+            <button id="btn-divine" class="action" type="button">
+              <span class="glyph" aria-hidden="true">推</span>
+              <span>推演</span>
+            </button>
+            <button id="btn-compass" class="action" type="button">
+              <span class="glyph" aria-hidden="true">堪</span>
+              <span>堪舆</span>
+            </button>
+            <button id="btn-bag" class="action" type="button">
+              <span class="glyph" aria-hidden="true">囊</span>
+              <span>行囊</span>
+            </button>
+          </nav>
+        </footer>
+      </div>
+
+      <div id="loader" class="loader">
+        <div class="loader-inner">
+          <div class="seal large" aria-hidden="true">仙</div>
+          <h1>八字仙途</h1>
+          <p>铺纸研墨</p>
+          <div class="loader-line"><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
